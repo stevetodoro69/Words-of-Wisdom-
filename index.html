@@ -713,6 +713,29 @@
   .navlinks a{font-size:12px}
 }
 </style>
+<style id="bigger-shirt-zoom">
+/* Enlarged view: the shirts fill the screen, with the scroll close-ups underneath. */
+.wow-shirt-zoom{width:min(1400px,98vw);max-width:none;max-height:98vh;max-height:98dvh;padding:14px 18px 18px}
+.wow-shirt-zoom h3{margin:4px 0 6px}
+.wow-shirt-zoom .zoom-pair{clear:both;gap:10px}
+.wow-shirt-zoom .zoom-pair img,.wow-shirt-zoom .zoom-pair svg{display:block;width:100%;height:auto;max-height:none}
+.wow-shirt-zoom .zoom-scrolls{margin:18px 0 0}
+.shirt-zoom{width:min(800px,98vw);max-width:none;max-height:98vh;max-height:98dvh;padding:12px}
+.shirt-zoom .shirt-zoom-close{position:sticky;top:0;display:block;margin:0 0 -44px auto;width:44px;height:44px}
+.shirt-zoom .shirt-zoom-stage{padding:8px 0}
+.shirt-zoom .tee-spin{width:min(100%,720px,calc(88vh - 40px))}
+.shirt-zoom .zoom-scrolls{grid-template-columns:1fr 1fr;margin:14px 0 0}
+@media(max-width:600px){
+  .wow-shirt-zoom,.shirt-zoom{width:100vw;height:100vh;height:100dvh;max-height:none;margin:0;border:0}
+  .wow-shirt-zoom{padding:10px 6px 20px}
+  .wow-shirt-zoom h3{margin-left:8px}
+  .wow-shirt-zoom .zoom-pair{grid-template-columns:1fr;gap:18px}
+  .shirt-zoom{padding:8px 6px 20px}
+  .shirt-zoom .shirt-zoom-stage{padding:44px 0 12px}
+  .shirt-zoom .tee-spin{width:100%}
+  .shirt-zoom .zoom-scrolls{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
   <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -1092,7 +1115,7 @@
       <button class="plus" type="button" aria-label="Enlarge War and Peace shirt">+</button>
     </div>
   </article>
-<dialog class="wow-shirt-zoom" aria-labelledby="wow-zoom-title"><button class="close-zoom" type="button" aria-label="Close shirt preview">×</button><h3 id="wow-zoom-title"></h3><div class="zoom-scrolls"></div><div class="zoom-pair"></div></dialog>
+<dialog class="wow-shirt-zoom" aria-labelledby="wow-zoom-title"><button class="close-zoom" type="button" aria-label="Close shirt preview">×</button><h3 id="wow-zoom-title"></h3><div class="zoom-pair"></div><div class="zoom-scrolls"></div></dialog>
 </section>
     <section class="section shell" id="journal" aria-labelledby="journal-title">
       <div class="section-head"><div><div class="eyebrow">The journal</div><h2 id="journal-title">The thought behind the words.</h2></div><p>Social commentary, everyday observations, and humor with something to say. Begin with one question and follow it where it leads.</p></div>
@@ -1393,10 +1416,10 @@
 
   <dialog class="shirt-zoom" id="shirtZoom" aria-label="Enlarged T-shirt preview">
     <button class="shirt-zoom-close" type="button" aria-label="Close enlarged shirt">×</button>
-    <div class="zoom-scrolls"></div>
     <div class="shirt-zoom-stage" id="shirtZoomStage"></div>
     <div class="shirt-zoom-caption" id="shirtZoomCaption"></div>
     <p class="shirt-zoom-hint">The shirt turns to show the back. Tap × to close.</p>
+    <div class="zoom-scrolls"></div>
   </dialog>
 
   <script>
